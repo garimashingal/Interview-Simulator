@@ -36,6 +36,9 @@ jobs:
     - name: Type check
       run: npx tsc --noEmit
 
+    - name: Lint code
+      run: npm run lint
+      
     - name: Run tests 
       run: npm test --if-present
 
