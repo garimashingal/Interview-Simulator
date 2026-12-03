@@ -1,28 +1,184 @@
 @import "tailwindcss";
 
-/* ───── Custom Properties ───── */
+/* ───── CSS Custom Properties for Stitch Theme ───── */
 :root {
-  --color-bg:       #0a0f1e;
-  --color-surface:  #0f172a;
-  --color-border:   rgba(99, 102, 241, 0.15);
-  --glow-brand:     rgba(99, 102, 241, 0.4);
-  --glow-accent:    rgba(34, 211, 238, 0.4);
+  --color-primary-val: #0037d0;
+  --color-on-primary-val: #ffffff;
+  --color-primary-container-val: #1b4dff;
+  --color-on-primary-container-val: #dde0ff;
+  --color-primary-fixed-val: #dee1ff;
+  --color-primary-fixed-dim-val: #b9c3ff;
+  --color-on-primary-fixed-val: #001258;
+  --color-on-primary-fixed-variant-val: #0032c3;
+
+  --color-secondary-val: #006b5f;
+  --color-on-secondary-val: #ffffff;
+  --color-secondary-container-val: #6df5e1;
+  --color-on-secondary-container-val: #006f64;
+  --color-secondary-fixed-val: #71f8e4;
+  --color-secondary-fixed-dim-val: #4fdbc8;
+  --color-on-secondary-fixed-val: #00201c;
+  --color-on-secondary-fixed-variant-val: #005048;
+
+  --color-tertiary-val: #3535c4;
+  --color-on-tertiary-val: #ffffff;
+  --color-tertiary-container-val: #4f51dc;
+  --color-on-tertiary-container-val: #e0dfff;
+  --color-tertiary-fixed-val: #e1e0ff;
+  --color-tertiary-fixed-dim-val: #c0c1ff;
+  --color-on-tertiary-fixed-val: #07006c;
+  --color-on-tertiary-fixed-variant-val: #2f2ebe;
+
+  --color-background-val: #f8f9ff;
+  --color-on-background-val: #0d1c2e;
+  --color-surface-val: #ffffff;
+  --color-on-surface-val: #0d1c2e;
+  --color-surface-variant-val: #d5e3fc;
+  --color-on-surface-variant-val: #434656;
+  --color-surface-dim-val: #ccdbf3;
+  --color-surface-bright-val: #f8f9ff;
+  --color-surface-container-lowest-val: #ffffff;
+  --color-surface-container-low-val: #eff4ff;
+  --color-surface-container-val: #e6eeff;
+  --color-surface-container-high-val: #dce9ff;
+  --color-surface-container-highest-val: #d5e3fc;
+
+  --color-outline-val: #747688;
+  --color-outline-variant-val: #c4c5d9;
+  --color-error-val: #ba1a1a;
+  --color-on-error-val: #ffffff;
+  --color-error-container-val: #ffdad6;
+  --color-on-error-container-val: #93000a;
+  --color-inverse-surface-val: #233144;
+  --color-inverse-on-surface-val: #eaf1ff;
+  --color-inverse-primary-val: #b9c3ff;
+  --color-surface-tint-val: #0b46f9;
+
+  --color-bg: #f8f9ff;
+  --color-surface: #ffffff;
+  --color-border: rgba(27, 77, 255, 0.1);
+  --glow-brand: rgba(0, 55, 208, 0.35);
+  --glow-accent: rgba(0, 107, 95, 0.35);
+}
+
+.dark {
+  --color-primary-val: #6366f1;
+  --color-on-primary-val: #ffffff;
+  --color-primary-container-val: #312e81;
+  --color-on-primary-container-val: #e0e7ff;
+
+  --color-secondary-val: #06b6d4;
+  --color-on-secondary-val: #ffffff;
+  --color-secondary-container-val: #0891b2;
+  --color-on-secondary-container-val: #cffafe;
+
+  --color-background-val: #0a0f1e;
+  --color-on-background-val: #e2e8f0;
+  --color-surface-val: #0f172a;
+  --color-on-surface-val: #e2e8f0;
+  --color-surface-variant-val: #1e293b;
+  --color-on-surface-variant-val: #94a3b8;
+  --color-surface-dim-val: #0d1326;
+  --color-surface-bright-val: #1e293b;
+  --color-surface-container-lowest-val: #090d16;
+  --color-surface-container-low-val: #0d1326;
+  --color-surface-container-val: #111a30;
+  --color-surface-container-high-val: #15223c;
+  --color-surface-container-highest-val: #1a2948;
+
+  --color-outline-val: #64748b;
+  --color-outline-variant-val: #334155;
+
+  --color-bg: #0a0f1e;
+  --color-surface: #0f172a;
+  --color-border: rgba(99, 102, 241, 0.15);
+  --glow-brand: rgba(99, 102, 241, 0.4);
+  --glow-accent: rgba(34, 211, 238, 0.4);
+}
+
+/* ───── Tailwind CSS v4 Theme Directive ───── */
+@theme {
+  --color-on-primary-fixed: var(--color-on-primary-fixed-val);
+  --color-secondary-fixed-dim: var(--color-secondary-fixed-dim-val);
+  --color-surface-container-highest: var(--color-surface-container-highest-val);
+  --color-on-error: var(--color-on-error-val);
+  --color-inverse-on-surface: var(--color-inverse-on-surface-val);
+  --color-on-primary-container: var(--color-on-primary-container-val);
+  --color-surface-container-low: var(--color-surface-container-low-val);
+  --color-secondary-fixed: var(--color-secondary-fixed-val);
+  --color-on-tertiary-fixed-variant: var(--color-on-tertiary-fixed-variant-val);
+  --color-tertiary-container: var(--color-tertiary-container-val);
+  --color-on-background: var(--color-on-background-val);
+  --color-on-surface-variant: var(--color-on-surface-variant-val);
+  --color-surface-bright: var(--color-surface-bright-val);
+  --color-primary-fixed-dim: var(--color-primary-fixed-dim-val);
+  --color-on-tertiary-container: var(--color-on-tertiary-container-val);
+  --color-error: var(--color-error-val);
+  --color-outline: var(--color-outline-val);
+  --color-on-tertiary-fixed: var(--color-on-tertiary-fixed-val);
+  --color-tertiary: var(--color-tertiary-val);
+  --color-on-surface: var(--color-on-surface-val);
+  --color-outline-variant: var(--color-outline-variant-val);
+  --color-tertiary-fixed-dim: var(--color-tertiary-fixed-dim-val);
+  --color-primary: var(--color-primary-val);
+  --color-on-error-container: var(--color-on-error-container-val);
+  --color-surface-container-high: var(--color-surface-container-high-val);
+  --color-surface-container: var(--color-surface-container-val);
+  --color-background: var(--color-background-val);
+  --color-primary-container: var(--color-primary-container-val);
+  --color-surface-tint: var(--color-surface-tint-val);
+  --color-inverse-surface: var(--color-inverse-surface-val);
+  --color-on-secondary: var(--color-on-secondary-val);
+  --color-secondary-container: var(--color-secondary-container-val);
+  --color-surface-container-lowest: var(--color-surface-container-lowest-val);
+  --color-on-secondary-fixed-variant: var(--color-on-secondary-fixed-variant-val);
+  --color-primary-fixed: var(--color-primary-fixed-val);
+  --color-on-secondary-container: var(--color-on-secondary-container-val);
+  --color-on-tertiary: var(--color-on-tertiary-val);
+  --color-on-primary: var(--color-on-primary-val);
+  --color-error-container: var(--color-error-container-val);
+  --color-tertiary-fixed: var(--color-tertiary-fixed-val);
+  --color-surface-variant: var(--color-surface-variant-val);
+  --color-on-secondary-fixed: var(--color-on-secondary-fixed-val);
+  --color-surface: var(--color-surface-val);
+  --color-secondary: var(--color-secondary-val);
+
+  --spacing-container-max: 1280px;
+  --spacing-margin-mobile: 16px;
+  --spacing-margin-desktop: 64px;
+  --spacing-gutter: 24px;
+  --spacing-base: 8px;
+
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  --font-body-md: Inter, sans-serif;
+  --font-headline-xl: Inter, sans-serif;
+  --font-headline-md: Inter, sans-serif;
+  --font-headline-lg: Inter, sans-serif;
+  --font-label-sm: Inter, sans-serif;
+  --font-body-lg: Inter, sans-serif;
+  --font-label-md: Inter, sans-serif;
+  --font-headline-lg-mobile: Inter, sans-serif;
 }
 
 /* ───── Base Styles ───── */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--color-bg);
-  color: #e2e8f0;
+  color: #0d1c2e;
   font-family: "Inter", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+}
+
+.dark body {
+  color: #e2e8f0;
 }
 
 /* ───── Scrollbar ───── */
@@ -134,3 +290,46 @@ code, pre, kbd { font-family: "JetBrains Mono", monospace; }
   outline: 2px solid #6366f1;
   outline-offset: 2px;
 }
+
+/* ───── Stitch Custom Styles ───── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(27, 77, 255, 0.1);
+}
+.dark .glass-card {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(99, 102, 241, 0.15);
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at top right, #dee1ff 0%, #f8f9ff 60%);
+}
+.dark .hero-gradient {
+  background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15) 0%, #0a0f1e 60%);
+}
+
+.speaking-indicator-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.wave-bar {
+  width: 3px;
+  height: 12px;
+  background-color: #006b5f; /* secondary */
+  border-radius: 4px;
+  animation: waveKey 1.2s ease-in-out infinite;
+}
+.dark .wave-bar {
+  background-color: #71f8e4; /* secondary-fixed */
+}
+@keyframes waveKey {
+  0%, 100% { height: 8px; }
+  50% { height: 20px; }
+}
+.wave-bar:nth-child(2) { animation-delay: 0.1s; }
+.wave-bar:nth-child(3) { animation-delay: 0.2s; }
+.wave-bar:nth-child(4) { animation-delay: 0.3s; }
+.wave-bar:nth-child(5) { animation-delay: 0.4s; }
