@@ -13,6 +13,11 @@ jobs:
   build:
 
     runs-on: ubuntu-latest  
+    
+    # Tell all 'run' commands to execute inside the interview-simulator folder
+    defaults:
+      run:
+        working-directory: interview-simulator
 
     steps:
     - name: Checkout repository
@@ -23,6 +28,7 @@ jobs:
       with:
         node-version: '24'
         cache: 'npm' # Change to 'pnpm' or 'yarn' if needed
+        cache-dependency-path: interview-simulator/package-lock.json
         
     - name: Install dependencies
       run: npm ci
