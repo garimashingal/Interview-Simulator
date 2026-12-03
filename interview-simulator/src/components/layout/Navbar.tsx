@@ -36,17 +36,29 @@ export function Navbar() {
         </div>
 
         {/* Center Desktop Links */}
-        <div className="hidden md:flex items-center gap-8">
-          <Link href="/dashboard" className="text-on-surface-variant dark:text-slate-400 font-medium hover:text-primary dark:hover:text-white transition-colors">
+        <div className="hidden md:flex items-center gap-4">
+          <Link
+            href="/dashboard"
+            className="px-4 py-2 rounded-xl text-on-surface-variant dark:text-slate-400 font-medium hover:text-primary dark:hover:text-white hover:bg-surface-container-low dark:hover:bg-surface-700 transition-colors"
+          >
             Dashboard
           </Link>
-          <Link href="/interview/setup" className="text-on-surface-variant dark:text-slate-400 font-medium hover:text-primary dark:hover:text-white transition-colors">
+          <Link
+            href="/interview/setup"
+            className="px-4 py-2 rounded-xl text-on-surface-variant dark:text-slate-400 font-medium hover:text-primary dark:hover:text-white hover:bg-surface-container-low dark:hover:bg-surface-700 transition-colors"
+          >
             New Interview
           </Link>
-          <a href="#" className="text-on-surface-variant dark:text-slate-400 font-medium hover:text-primary dark:hover:text-white transition-colors">
+          <a
+            href="#"
+            className="px-4 py-2 rounded-xl text-on-surface-variant dark:text-slate-400 font-medium hover:text-primary dark:hover:text-white hover:bg-surface-container-low dark:hover:bg-surface-700 transition-colors"
+          >
             How it Works
           </a>
-          <a href="#" className="text-on-surface-variant dark:text-slate-400 font-medium hover:text-primary dark:hover:text-white transition-colors">
+          <a
+            href="#"
+            className="px-4 py-2 rounded-xl text-on-surface-variant dark:text-slate-400 font-medium hover:text-primary dark:hover:text-white hover:bg-surface-container-low dark:hover:bg-surface-700 transition-colors"
+          >
             Pricing
           </a>
         </div>
@@ -54,9 +66,9 @@ export function Navbar() {
         {/* Right Section (Controls + Profile) */}
         <div className="flex items-center gap-3">
           <ThemeToggle />
-          
+
           <Button className="p-2 rounded-xl text-on-surface-variant dark:text-slate-400 hover:text-primary dark:hover:text-white hover:bg-surface-container-low dark:hover:bg-surface-700 transition-all relative">
-            <Bell className="w-4 h-4" />
+            <Bell className="w-4 h-4 text-primary" />
           </Button>
 
           {/* User profile dropdown / login */}
@@ -78,7 +90,7 @@ export function Navbar() {
               <span className="text-sm text-on-surface-variant dark:text-slate-300 font-medium hidden lg:block">
                 {name.split(" ")[0]}
               </span>
-              <button 
+              <button
                 onClick={() => signOut({ callbackUrl: "/" })}
                 className="text-xs text-red-500 hover:underline ml-1 hidden sm:block"
               >
@@ -99,7 +111,11 @@ export function Navbar() {
             className="p-2 rounded-xl text-on-surface-variant dark:text-slate-400 hover:text-primary dark:hover:text-white hover:bg-surface-container-low dark:hover:bg-surface-700 md:hidden transition-all"
             aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
       </div>
